@@ -170,7 +170,7 @@ The system will have classes representing Users, Accounts, Transactions, and mor
 
 ### 9.3 Database Design
 See image below.
-
+![Database Model](https://github.com/mirandadrummond/ie-bank-fe/blob/main/images/ie-bank-app.png)
 
 ## 10.0 SQA Requirements
 
@@ -187,17 +187,17 @@ Defect Tracking: Bugs and issues will be tracked using GitHub's issue tracker.
 The software will undergo various testing phases:
 
 Unit Testing: To test individual components.
+Functional Testing: Checks all of the routes and models.
 Integration Testing: To test the interaction between different components.
 UAT: Where stakeholders validate the functionality.
 
 ### 10.3 Testing Schedule
 
-(Here, you'd provide a detailed schedule of testing milestones and phases. This is a mock schedule for the sake of example.)
 
-Unit Testing Start: 10/02/2023
-Integration Testing Start: 15/02/2023
-UAT Start: 20/02/2023
-Final Release: 01/03/2023
+Unit Testing Start: 02/10/2023
+Integration Testing Start: 06/10/2023
+UAT Start: 08/10/2023
+Final Release: 15/10/2023
 
 ### 10.4 Documentation Plan
 
