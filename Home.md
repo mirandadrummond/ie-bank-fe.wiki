@@ -5,19 +5,27 @@
 ### Product Description:
 The IE Bank Corp is developing a bank account management system to modernize and streamline its services. This software will:
 
-Allow users to view and manage their bank account details online.
-Enable the addition of a country field for bank accounts.
-Facilitate User Acceptance Testing (UAT) for stakeholders.
-The software is being developed to meet the rising demand for online banking facilities and to incorporate new features requested by business analysts.
+* Allow users to view and manage their bank account details online.
+* Enable the addition of a country field for bank accounts.
+* Facilitate User Acceptance Testing (UAT) for stakeholders.
+* The software is being developed to meet the rising demand for online banking facilities and to incorporate new features requested by business analysts.
+
+This document presents the software requirements for the IE Bank Application system. This update not only introduces documentation previously absent but also includes several new enhancements. The primary aim is to fortify the IE Bank System, enhancing reliability, simplifying management, introducing innovative features, optimizing workflows, and rectifying any existing issues.
+
+Key Feature Additions:
+
+* Introduction of a welcoming Home Page.
+* Implementation of a country descriptor for more refined customer segmentation.
+* Incorporation of a User Acceptance Testing (UAT) Environment.
+* Integration with Azure Monitor and Application Insights for enhanced monitoring.
+* Utilization of GitHub Actions to streamline code management.
 
 ## 2.0 Team Members
 
-(Here, you would typically list the names, titles, and roles of the project team members. For the sake of this example, I'll make up some roles.)
-
-Jane Doe: Project Manager - Oversees the entire project, ensuring milestones are met.
-John Smith: Lead Developer - In charge of the development team, ensures code quality and functionality.
-Alice Brown: QA Engineer - Handles testing, ensures the software meets quality standards.
-Bob Green: Infrastructure Specialist - Manages deployment, cloud resources, and infrastructure-related tasks.
+Miranda Drummond: Project Manager - Oversees the entire project, ensuring milestones are met.
+Miranda Drummond: Lead Developer - In charge of the development team, ensures code quality and functionality.
+Miranda Drummond: QA Engineer - Handles testing, ensures the software meets quality standards.
+Miranda Drummond: Infrastructure Specialist - Manages deployment, cloud resources, and infrastructure-related tasks.
 
 ## 3.0 Assumptions, Constraints, Schedule, and Design
 
@@ -30,14 +38,20 @@ Continuous developments in technology will be incorporated as needed.
 
 ### 3.2 Constraints
 
-The software needs to comply with banking standards and regulations.
-Development is constrained by the given schedule and budget.
-The chosen programming language is Python (for backend) and JavaScript (for frontend).
-There are specific security requirements to ensure the safety of user data.
+* The software needs to comply with banking standards and regulations:
+* The system is anchored to Microsoft Azure, necessitating adherence to Azure's deployment practices.
+* Deployments to Azure Cloud are orchestrated via GitHub Actions, which dictate a particular format.
+* Development is constrained by the given schedule and budget:
+* Project culmination is expected by October 15th at 11:59 pm.
+* Resources are bound by the developer-assigned group:
+* Backend: Developed using Python, specifically the Flask Framework, and a PostgreSQL database for persistent data storage.
+* Frontend: Crafted with Vue.js.
+* Infrastructure: Leverages bicep technologies for Azure deployments.
+* Code storage and deployment facilitated through GitHub
+* There are specific security requirements to ensure the safety of user data.
+* Leverages Azures in-built security to outsource this, decreasing our costs.
 
 ### 3.3 Schedule
-(Here, you would typically provide a detailed schedule of tasks, milestones, and deliverables. This is a mock schedule for the sake of example.)
-
 Task 1: Set up development environment - Date: 01/01/2023
 Milestone 1: Initial prototype ready - Date: 15/01/2023
 Task 2: Implement the 'country' field for bank accounts - Date: 20/01/2023
@@ -47,6 +61,7 @@ Milestone 2: UAT environment setup - Date: 01/02/2023
 
 ### 4.1 System Context
 The bank account management system is a standalone web application designed to operate within the infrastructure of IE Bank Corp. It communicates with a database for data storage and retrieval, and integrates with Azure for deployment and cloud functionalities.
+IE Bank's system is designed for interactivity, integrating seamlessly with platforms like PostgreSQL and the Azure Cloud.
 
 ### 4.2 System Environments and Modes
 The system will operate in various environments:
@@ -72,11 +87,12 @@ Using a user-friendly interface designed for a wide range of users, from tech-sa
 Normal Operation: A user logs in, views their account details, adds/edits the 'country' field, and logs out.
 Maintenance Mode: Regular updates are applied, and users might experience brief downtimes. They are notified in advance.
 Disaster Recovery: In case of a major issue or failure, the system switches to a safe mode, ensuring data integrity and availability.
+
 ### 4.5 Standards, Procedures, and Processes Used in this Project
 
 Coding Standards: Adherence to PEP 8 for Python and ES6 standards for JavaScript.
 Documentation Procedures: Use of Markdown and wikis for documenting both code and processes.
-Review Standards: Periodic code reviews using GitHub's pull request mechanism.
+Review Standards: Periodic code reviews using GitHub's pull request mechanism and branch rules.
 
 ### 5.0 Functional Requirements
 
@@ -84,11 +100,28 @@ Homepage Display: On accessing the root URL, users should view a homepage.
 Country Field Addition: Users should be able to add/edit a 'country' field in their bank account details.
 User Authentication: Secure login and logout functionalities.
 
+Input Sources:
+Direct user inputs via web forms.
+Backend interaction through API Calls.
+
+Input Validation & Processing Protocols:
+Account field validation during creation and editing.
+HTTP Request validation.
+
+Output Types:
+Display of account details.
+Prompting relevant error messages.
+
 ### 6.0 Interface Requirements
 
 User Interface: Responsive web interface compatible with various devices.
 Database Interface: Secure and efficient communication with the SQLite (local) and Azure PostgreSQL (production) databases.
 Cloud Interface: Integration with Azure for deployment, storage, and other cloud functionalities.
+Web-based User Interface.
+Backend RESTful API.
+Direct Database Access Interface.
+Azure Cloud Management Interface.
+GitHub Code and Deployment Interface.
 
 ### 7.0 Data Management
 
@@ -105,7 +138,7 @@ Recoverability: In the event of a failure, the system can quickly revert to the 
 Business Continuity: Plans are in place to ensure service continuity even in the event of unforeseen circumstances, such as natural disasters.
 
 ### 8.2 Maintenance and Support
-A dedicated support team will address user queries and technical issues. Regular maintenance windows will be communicated to users in advance.
+The owner of this repo (Miranda Drummond) will address user queries and technical issues. Regular maintenance windows will be communicated to users in advance.
 
 ### 8.3 Performance, Capacity, and Scalability
 
@@ -123,15 +156,21 @@ Use Case Name: Add Country to Account
 Summary: Users can add a country to their bank account details.
 Basic Flow:
 
-User logs in.
-Navigates to 'Edit Account Details'.
-Adds/edits the 'country' field.
+User goes to homepage.
+Navigates to 'Account'.
+Adds/edits the Account info.
 Saves changes.
-System validates and updates the account details.
+System validates and shows the account details.
 User receives a confirmation.
-9.2 Class Model
+User can also edit their info.
+
+### 9.2 Class Model
 (Here, you would incorporate the class diagrams and models for the software. For this example, we're providing a description.)
 The system will have classes representing Users, Accounts, Transactions, and more. Relationships and methods will be defined for operations like login, account modification, etc.
+
+### 9.3 Database Design
+See image below.
+
 
 ## 10.0 SQA Requirements
 
